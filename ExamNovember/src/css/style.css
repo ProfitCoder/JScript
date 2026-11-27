@@ -1,0 +1,539 @@
+/*
+    Author: ProfitCoder
+    Project: JavaScript November Exam
+    Date: 27/11/2026
+*/
+
+/* ==============================
+   VARIABLES
+============================== */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --secondary-text: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --error: #dc2626;
+    --radius: 14px;
+    --shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+/* ==============================
+   GENERAL
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    max-width: 1400px;
+    margin: auto;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+body::before {
+    content: "JavaScript — November Exam";
+    display: block;
+    background: linear-gradient(135deg, #0f172a, #2563eb);
+    color: white;
+    padding: 35px;
+    border-radius: var(--radius);
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 700;
+    box-shadow: var(--shadow);
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 22px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 4px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==============================
+   EXERCISE 1
+   RESTAURANT CONTAINER
+============================== */
+
+#tablaRestaurantes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    align-items: stretch;
+    gap: 25px;
+    width: 100%;
+    border: none;
+    order: 2;
+}
+
+#tablaRestaurantes:empty {
+    display: none;
+}
+
+#probarejercicio1 {
+    order: 1;
+    align-self: flex-start;
+}
+
+/* ==============================
+   EXERCISES 1 AND 2
+   RESTAURANT CARDS
+============================== */
+
+#tablaRestaurantes table {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeIn 0.5s ease;
+}
+
+#tablaRestaurantes table:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.15);
+}
+
+/* Restaurant name */
+
+#tablaRestaurantes th {
+    display: block;
+    padding: 22px;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    text-align: left;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+#tablaRestaurantes th tr {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+/* Restaurant information */
+
+#tablaRestaurantes tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 22px;
+    flex: 1;
+}
+
+#tablaRestaurantes tbody tr {
+    display: block;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--secondary-text);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#tablaRestaurantes tbody tr:first-child::before {
+    content: "Dirección";
+    display: block;
+    font-weight: 700;
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+/* Restaurant website */
+
+#tablaRestaurantes a {
+    display: block;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+#tablaRestaurantes a::before {
+    content: "Página web";
+    display: block;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+#tablaRestaurantes a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* Image button */
+
+#tablaRestaurantes button {
+    width: 100%;
+    margin-top: auto;
+}
+
+/* ==============================
+   RESTAURANT IMAGES
+============================== */
+
+#tablaRestaurantes img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease;
+}
+
+#tablaRestaurantes img:hover {
+    transform: scale(1.03);
+}
+
+#tablaRestaurantes p {
+    font-size: 13px;
+    color: var(--secondary-text);
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+/* ==============================
+   EXERCISE 3
+   REMOVING RESTAURANTS
+============================== */
+
+#tablaRestaurantes table:empty {
+    display: none;
+}
+
+/* ==============================
+   EXERCISE 4
+   TEXT VALIDATION
+============================== */
+
+body > div:not(#contenidoEjercicio5) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    background: var(--surface);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    order: 3;
+}
+
+body > div:not(#contenidoEjercicio5)::before {
+    content: "Exercise 4 — Text Validation";
+    display: block;
+    width: 100%;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* Text input */
+
+#ejercicio4cont {
+    flex: 1;
+    min-width: 200px;
+    padding: 13px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    background: #f8fafc;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    transition: all 0.25s ease;
+}
+
+#ejercicio4cont:hover {
+    border-color: #94a3b8;
+}
+
+#ejercicio4cont:focus {
+    background: white;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+#ejercicio4cont::placeholder {
+    color: #94a3b8;
+}
+
+/* Validation button */
+
+#btn4 {
+    min-width: 120px;
+}
+
+/* Error messages */
+
+#errores {
+    width: 100%;
+    padding: 12px 16px;
+    background: #fef2f2;
+    color: var(--error);
+    border: 1px solid #fecaca;
+    border-left: 4px solid var(--error);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#errores:empty {
+    display: none;
+}
+
+#errores.correcto {
+    color: var(--success);
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    border-left-color: var(--success);
+}
+
+#ejercicio4cont.correcto {
+    border-color: var(--success);
+}
+
+#ejercicio4cont.incorrecto {
+    border-color: var(--error);
+}
+
+/* ==============================
+   EXERCISE 5
+   DYNAMIC LISTS
+============================== */
+
+#contenidoEjercicio5 {
+    background: var(--surface);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    order: 4;
+}
+
+#contenidoEjercicio5::before {
+    content: "Exercise 5 — Dynamic Lists";
+    display: block;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+#contenidoEjercicio5:empty::after {
+    content: "The generated lists will appear here.";
+    color: var(--secondary-text);
+    font-size: 14px;
+}
+
+#contenidoEjercicio5 ol,
+#contenidoEjercicio5 ul {
+    padding-left: 28px;
+    margin: 15px 0;
+}
+
+#contenidoEjercicio5 li {
+    padding: 12px 16px;
+    margin: 10px 0;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    line-height: 1.6;
+    transition: all 0.25s ease;
+}
+
+#contenidoEjercicio5 li:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+#contenidoEjercicio5 li::marker {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+#contenidoEjercicio5 li ol,
+#contenidoEjercicio5 li ul {
+    margin: 10px 0 0 10px;
+    padding-left: 25px;
+    border-left: 2px solid #bfdbfe;
+}
+
+#contenidoEjercicio5 li li {
+    background: white;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+body::after {
+    content: "ProfitCoder — JavaScript November Exam · 2026";
+    display: block;
+    margin-top: auto;
+    padding: 25px;
+    border-top: 1px solid var(--border);
+    color: var(--secondary-text);
+    text-align: center;
+    font-size: 13px;
+    order: 5;
+}
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    body::before {
+        font-size: 25px;
+        padding: 25px;
+    }
+
+    #tablaRestaurantes {
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 18px;
+    }
+
+    #contenidoEjercicio5,
+    body > div:not(#contenidoEjercicio5) {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    body::before {
+        font-size: 22px;
+        padding: 22px;
+    }
+
+    #tablaRestaurantes {
+        grid-template-columns: 1fr;
+    }
+
+    #probarejercicio1,
+    #btn4,
+    #ejercicio4cont {
+        width: 100%;
+    }
+
+    #ejercicio4cont {
+        min-width: 0;
+    }
+
+    #tablaRestaurantes th {
+        font-size: 18px;
+    }
+
+    #tablaRestaurantes tbody {
+        padding: 18px;
+    }
+
+    #contenidoEjercicio5,
+    body > div:not(#contenidoEjercicio5) {
+        padding: 18px;
+    }
+
+    #contenidoEjercicio5 li {
+        padding: 10px;
+    }
+
+    body::after {
+        font-size: 11px;
+    }
+}
